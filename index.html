@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Compass | Othello</title>
+<style>
+body{margin:0;background:#103821;color:white;font:16px Arial,sans-serif;display:grid;place-items:center;min-height:100svh}
+main{width:min(552px,95vw,76svh);background:#20763d;padding:8px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:1px solid #104c29}
+button{background:transparent;color:white;font:inherit;cursor:pointer}
+#board button{border:1px solid #104c29;display:grid;place-items:center;padding:0}
+#board button:disabled{cursor:default;opacity:1}
+#board button:enabled:hover{background:#32894d}
+#board button:before{content:"";width:80%;aspect-ratio:1;border-radius:50%}
+.B:before{background:#141414}.W:before{background:#efefef}
+#board .legal:before{width:18%;background:#a0cc9b}
+footer,nav{display:flex;align-items:center;justify-content:space-between;gap:4px}
+footer{font-size:clamp(13px,3.7vw,19px);font-weight:bold;margin:10px 3px}
+footer button{border:none;border-left:2px solid #9ccaab;padding:0 1vw}
+nav button{border:1px solid #81b994;border-radius:4px;flex:1;padding:8px 0;font-size:clamp(12px,3vw,15px)}
+[aria-pressed=true]{background:#eff8ef;color:#104c29}
+small{display:block;margin:10px 3px 3px;color:#d6efdc}
+</style>
+<main>
+<div id="board" aria-label="Othello board"></div>
+<footer><span id="score" role="status"></span><button id="restart">Press R to restart</button></footer>
+<nav><button>1 · You vs AI</button><button>2 · AI vs AI</button><button>3 · Two players</button></nav>
+<small id="info"></small>
+</main>
+<script src="model.js"></script><script src="agent.js"></script><script src="main.js"></script>
+</html>
